@@ -92,6 +92,11 @@ src/
 
 Routes are guarded per role in `src/app/_layout.tsx`.
 
+## Team
+- Shaaf Ahmad (24F-0813): design system, Home and Event screens, report
+- Muhammad Tabeed (24F-0503): society, workspace and admin screens, prototype
+- Muhammad Sumair Akram (24F-0768): app development, deployment, demo video
+
 ## Development
 
 ```bash

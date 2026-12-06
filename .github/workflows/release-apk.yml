@@ -1,0 +1,51 @@
+name: Release APK
+
+# Pushing a version tag (for example v1.0.0) builds the Android APK
+# and attaches it to a GitHub release with the same name.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - run: npm ci
+
+      - name: Generate the Android project
+        run: npx expo prebuild -p android --no-install
+
+      # Signed with the template's debug key: fine for installing directly, not for the Play Store.
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          APK="University-Life-Platform-$TAG.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$APK"
+          gh release create "$TAG" "$APK" \
+            --verify-tag \
+            --title "University Life Platform $TAG" \
+            --notes "Android app. Download the APK below on your phone, open it, and allow installing from unknown sources if asked. Needs Android 7.0 or later. The app runs on sample data; sample accounts are in the README."

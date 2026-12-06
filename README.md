@@ -9,6 +9,14 @@ Built with **React Native**, **Expo SDK 58**, **Expo Router** and **TypeScript**
 > memory, so everything resets when the app restarts. Network calls are simulated with short delays, so loading, offline and
 > server-error states behave as they would against a real API.
 
+## Download the Android app
+
+**[Download the APK (v1.0.0, 52 MB)](https://github.com/RaoTabeed/University-Life-Platform/releases/download/v1.0.0/University-Life-Platform-v1.0.0.apk)** or see [all releases](https://github.com/RaoTabeed/University-Life-Platform/releases).
+
+1. Open the link on an Android phone (Android 7.0 or later) and download the file.
+2. Open the downloaded file. If Android asks, allow installing apps from this source.
+3. Sign in with one of the [sample accounts](#sample-accounts).
+
 ## Features
 
 **Students**
